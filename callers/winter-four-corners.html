@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'">
+<title>Winter Four Corners Movement Game | Bellfold Paper Screen Spinner</title>
+<style>
+:root{--ink:#1B1A18;--accent:#1d5c88;--hover:#144263;--tint:#dfecf5;--soft:#eef5fa;--cream:#F7F3EA;--line:#CEC7B8}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+.app{max-width:1280px;margin:0 auto;padding:18px 24px 28px;display:grid;gap:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.brand{font-family:Georgia,serif;font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--accent);display:inline-block}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.tag{background:#fff;border:1.5px solid var(--ink);border-radius:2px;padding:6px 12px;font-weight:700}
+.stage{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+.card{background:#fff;border:2px solid var(--ink);border-radius:2px;padding:18px}
+.corners-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ctile{
+  border:2px solid var(--line);border-radius:2px;padding:14px 12px;text-align:center;
+  background:var(--soft);transition:transform .16s,border-color .16s,background .16s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:175px;
+}
+.ctile .cn{font-family:Georgia,serif;font-size:28px;font-weight:700;color:var(--accent);line-height:1}
+.ctile .csvg{width:78px;height:78px}
+.ctile .csvg svg{width:100%;height:100%}
+.ctile .cl{font-family:Georgia,serif;font-size:18px;font-weight:700}
+.ctile.active{border-color:var(--accent);border-width:4px;background:var(--tint);transform:scale(1.02)}
+.ctile.dim{opacity:.42}
+
+.draw-panel{display:flex;flex-direction:column;justify-content:space-between;gap:14px;text-align:center}
+.timer-wrap{background:var(--soft);border:1.5px solid var(--ink);border-radius:2px;padding:12px 14px;text-align:left}
+.timer-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:8px}
+.bar-bg{height:16px;background:#fff;border:1.5px solid var(--ink);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;width:100%;background:var(--accent);transition:width .1s linear}
+
+.result-box{flex:1;border:2px solid var(--ink);border-radius:2px;background:var(--cream);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:220px}
+.res-kicker{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.res-big{font-family:Georgia,serif;font-size:38px;font-weight:700;line-height:1.08}
+.res-svg{width:92px;height:92px}
+.res-svg svg{width:100%;height:100%}
+.res-prompt{background:#fff;border:1.5px solid var(--accent);border-radius:2px;padding:10px 14px;font-size:17px;font-weight:700;line-height:1.35;max-width:440px}
+.script-tip{font-size:13px;color:#475569;background:var(--tint);border-radius:2px;padding:8px 12px}
+
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.manual-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:13px;color:#475569}
+.manual-row button{font-size:13px;padding:7px 11px;border-width:1.5px;border-radius:2px}
+button{
+  font:700 16px/1 Arial,sans-serif;padding:13px 18px;border-radius:2px;border:2px solid var(--ink);
+  background:#fff;color:var(--ink);cursor:pointer;
+}
+button:hover{background:var(--soft)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-size:18px;padding:15px 24px}
+button.primary:hover{background:var(--hover);border-color:var(--hover)}
+button.on{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.history{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--ink);border-radius:2px;padding:10px 14px;font-size:14px}
+.h-chip{background:var(--soft);border:1.5px solid var(--ink);border-radius:2px;padding:4px 10px;font-weight:700}
+.h-chip b{color:var(--accent)}
+
+dialog{border:2px solid var(--ink);border-radius:2px;padding:22px;max-width:380px;text-align:center}
+dialog::backdrop{background:rgba(35,33,59,.45)}
+.d-acts{display:flex;gap:10px;justify-content:center;margin-top:16px}
+
+@media (max-width:900px){.stage{grid-template-columns:1fr}.res-big{font-size:30px}}
+</style>
+<link rel="canonical" href="https://stephenbrown.github.io/bellfold-paper/callers/winter-four-corners.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bellfold Paper">
+<meta property="og:title" content="Indoor Recess Four Corners &amp; Seated Pointing Game: Winter Edition | Classroom Screen Caller">
+<meta property="og:description" content="Free screen caller that runs in your browser on classroom Chromebooks and interactive whiteboards without logins or ads, alongside printed Bellfold Paper packs.">
+<meta property="og:url" content="https://stephenbrown.github.io/bellfold-paper/callers/winter-four-corners.html">
+<meta property="og:image" content="https://stephenbrown.github.io/bellfold-paper/og-bellfold.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Indoor Recess Four Corners &amp; Seated Pointing Game: Winter Edition | Classroom Screen Caller">
+<meta name="twitter:description" content="Free screen caller that runs in your browser on classroom Chromebooks and interactive whiteboards without logins or ads, alongside printed Bellfold Paper packs.">
+<meta name="twitter:image" content="https://stephenbrown.github.io/bellfold-paper/og-bellfold.png">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span>Winter Four Corners Movement Game</span></div>
+    <div class="meta">
+      <span class="tag" id="roundPill">Round 0</span>
+      <button type="button" id="quietBtn" class="on" aria-pressed="true">Quiet Mode: ON</button>
+      <button type="button" id="resetBtn">Reset</button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <section class="card" aria-label="Four classroom corners">
+      <div class="corners-grid" id="cornersGrid"></div>
+      <div class="script-tip" style="margin-top:12px"><b>Inclusive Play:</b> Walk calmly to Corner 1, 2, 3, or 4, OR stay seated and hold up 1 to 4 fingers. No elimination!</div>
+    </section>
+
+    <section class="card draw-panel" aria-live="polite">
+      <div class="timer-wrap">
+        <div class="timer-top"><span>Choose Your Corner Timer (8s)</span><span id="timerText">8.0s</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+      </div>
+
+      <div class="result-box" id="resultBox">
+        <div class="res-kicker">Ready for Round 1</div>
+        <div class="res-big">Choose a Corner</div>
+        <div class="res-prompt">Start the 8 second timer so pupils walk calmly or hold up 1 to 4 fingers, then press Draw Corner.</div>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="timerBtn">Start 8s Timer</button>
+        <button type="button" id="pauseBtn" disabled>Pause</button>
+        <button type="button" id="drawBtn" class="primary">Draw Corner &rarr;</button>
+      </div>
+      <div class="manual-row" role="group" aria-label="Teacher manual corner override">
+        <span><b>Teacher manual pick:</b></span>
+        <button type="button" class="pick-btn" data-pick="1">Pick 1</button>
+        <button type="button" class="pick-btn" data-pick="2">Pick 2</button>
+        <button type="button" class="pick-btn" data-pick="3">Pick 3</button>
+        <button type="button" class="pick-btn" data-pick="4">Pick 4</button>
+      </div>
+      <div class="script-tip"><b>3 2 1 Silence Script:</b> &ldquo;3, freeze your feet and hands. 2, eyes on the board. 1, quiet voices ready.&rdquo; (Shortcut: Right Arrow)</div>
+    </section>
+  </div>
+
+  <div class="history" id="historyBar"><b>Call history:</b> <span style="color:#64748b">No rounds drawn yet.</span></div>
+</div>
+
+<dialog id="resetDlg">
+  <h2 style="font-family:Georgia,serif;margin:0 0 8px">Reset the game?</h2>
+  <p style="margin:0;color:#475569">This clears the round counter and call history so you can start a fresh 10 round session.</p>
+  <div class="d-acts">
+    <button type="button" id="cancelReset">Cancel</button>
+    <button type="button" id="confirmReset" class="primary" style="font-size:15px;padding:11px 16px">Yes, reset</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  'use strict';
+  var DATA = {"corners": [{"num": 1, "label": "Snowflake", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"28\" cy=\"28\" r=\"19\" fill=\"#dfecf5\" stroke=\"none\" stroke-width=\"0\"/><line x1=\"28\" y1=\"6\" x2=\"28\" y2=\"50\" stroke=\"#23213b\" stroke-width=\"2.8\"/><line x1=\"9\" y1=\"17\" x2=\"47\" y2=\"39\" stroke=\"#23213b\" stroke-width=\"2.8\"/><line x1=\"47\" y1=\"17\" x2=\"9\" y2=\"39\" stroke=\"#23213b\" stroke-width=\"2.8\"/><path d=\"M23 11L28 16L33 11\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\"/><path d=\"M23 45L28 40L33 45\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\"/><path d=\"M12 24L17 22L15 16\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\"/><path d=\"M44 32L39 34L41 40\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\"/><path d=\"M44 24L39 22L41 16\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\"/><path d=\"M12 32L17 34L15 40\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\"/><polygon points=\"28,20 35,24 35,32 28,36 21,32 21,24\" fill=\"#ffffff\" stroke=\"#1d5c88\" stroke-width=\"2.8\"/><circle cx=\"28\" cy=\"28\" r=\"3\" fill=\"#1d5c88\" stroke=\"none\" stroke-width=\"0\"/><\/svg>"}, {"num": 2, "label": "Penguin", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"28\" cy=\"32\" rx=\"16\" ry=\"18\" fill=\"#23213b\" stroke=\"#23213b\" stroke-width=\"2.8\"/><ellipse cx=\"28\" cy=\"36\" rx=\"10.5\" ry=\"13\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.4\"/><path d=\"M12 28C7 31 7 38 11 40\" fill=\"#23213b\" stroke=\"#23213b\" stroke-width=\"2.8\"/><path d=\"M44 28C49 31 49 38 45 40\" fill=\"#23213b\" stroke=\"#23213b\" stroke-width=\"2.8\"/><circle cx=\"23\" cy=\"21\" r=\"2.8\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"0\"/><circle cx=\"33\" cy=\"21\" r=\"2.8\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"0\"/><circle cx=\"23.5\" cy=\"21\" r=\"1.5\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/><circle cx=\"32.5\" cy=\"21\" r=\"1.5\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/><polygon points=\"25,25 31,25 28,29.5\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.2\"/><rect x=\"18\" y=\"28\" width=\"20\" height=\"4.5\" rx=\"2\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.2\"/><path d=\"M33 32L35 39\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.6\"/><ellipse cx=\"21\" cy=\"50\" rx=\"5\" ry=\"2.5\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.2\"/><ellipse cx=\"35\" cy=\"50\" rx=\"5\" ry=\"2.5\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.2\"/><\/svg>"}, {"num": 3, "label": "Hot Cocoa", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M19 14C17 11 21 9 19 6\" fill=\"none\" stroke=\"#1d5c88\" stroke-width=\"2.6\"/><path d=\"M27 14C25 11 29 9 27 6\" fill=\"none\" stroke=\"#1d5c88\" stroke-width=\"2.6\"/><path d=\"M35 14C33 11 37 9 35 6\" fill=\"none\" stroke=\"#1d5c88\" stroke-width=\"2.6\"/><path d=\"M40 24H46C49.5 24 51 27 51 31C51 35 49.5 38 46 38H40\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\"/><rect x=\"11\" y=\"19\" width=\"29\" height=\"29\" rx=\"5\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/><rect x=\"11\" y=\"28\" width=\"29\" height=\"10\" rx=\"0\" fill=\"#dfecf5\" stroke=\"#23213b\" stroke-width=\"2.4\"/><circle cx=\"19\" cy=\"19\" r=\"4\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.4\"/><circle cx=\"26\" cy=\"18.5\" r=\"4.2\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.4\"/><circle cx=\"33\" cy=\"19\" r=\"3.8\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.4\"/><polygon points=\"25.5,28.8 26.7,31.4 29.5,31.7 27.4,33.6 28.0,36.4 25.5,35.0 23.0,36.4 23.6,33.6 21.5,31.7 24.3,31.4\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"1.8\"/><line x1=\"8\" y1=\"49\" x2=\"44\" y2=\"49\" stroke=\"#23213b\" stroke-width=\"2.8\"/><\/svg>"}, {"num": 4, "label": "Mittens", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M16 14C16 9 26 9 26 14V27H16V14Z\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/><path d=\"M16 20H11C9 20 8 22 9 24L13 28H16\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/><rect x=\"14\" y=\"27\" width=\"14\" height=\"7\" rx=\"2.5\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.6\"/><circle cx=\"21\" cy=\"18\" r=\"2.3\" fill=\"#dfecf5\" stroke=\"#23213b\" stroke-width=\"1.8\"/><path d=\"M30 22C30 17 40 17 40 22V35H30V22Z\" fill=\"#dfecf5\" stroke=\"#23213b\" stroke-width=\"2.8\"/><path d=\"M40 28H45C47 28 48 30 47 32L43 36H40\" fill=\"#dfecf5\" stroke=\"#23213b\" stroke-width=\"2.8\"/><rect x=\"28\" y=\"35\" width=\"14\" height=\"7\" rx=\"2.5\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.6\"/><circle cx=\"35\" cy=\"26\" r=\"2.3\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"1.8\"/><path d=\"M21 34C22 44 33 48 35 42\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.4\"/><\/svg>"}], "prompts": ["Freeze like a calm penguin with arms by your sides for 5 seconds.", "Pretend to hold a warm mug of hot cocoa and blow on the steam.", "Make a wide snowflake shape with your fingers and hold still.", "Pull on pretend wool mittens and wiggle your thumbs.", "Act like you are balancing gently on an ice rink.", "Shiver softly for 3 seconds, then wrap your arms around yourself.", "Trace a giant snow cloud slowly in the air.", "Tap your knees softly like falling raindrops for 5 seconds.", "Hold a quiet snowman pose with a big cheerful smile.", "Reach both arms gently up like a tall pine tree.", "Give a silent thumbs up to a classmate across the room.", "Take one slow deep breath like breathing crisp winter air."]};
+  var corners = DATA.corners, prompts = DATA.prompts;
+  var round = 0, history = [], promptBag = [], quiet = true;
+  var DURATION = 8000, remaining = DURATION, running = false, tickId = null, lastTs = 0;
+
+  var grid = document.getElementById('cornersGrid');
+  var resultBox = document.getElementById('resultBox');
+  var roundPill = document.getElementById('roundPill');
+  var historyBar = document.getElementById('historyBar');
+  var timerText = document.getElementById('timerText');
+  var barFill = document.getElementById('barFill');
+  var timerBtn = document.getElementById('timerBtn');
+  var pauseBtn = document.getElementById('pauseBtn');
+  var drawBtn = document.getElementById('drawBtn');
+  var quietBtn = document.getElementById('quietBtn');
+  var resetDlg = document.getElementById('resetDlg');
+
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  function renderGrid(activeNum){
+    grid.innerHTML = corners.map(function(c){
+      var cls = 'ctile' + (activeNum ? (c.num === activeNum ? ' active' : ' dim') : '');
+      return '<div class="' + cls + '" data-num="' + c.num + '">' +
+        '<div class="cn">Corner ' + c.num + '</div>' +
+        '<div class="csvg">' + c.svg + '</div>' +
+        '<div class="cl">' + esc(c.label) + '</div></div>';
+    }).join('');
+  }
+
+  function softChime(freq){
+    if (quiet) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC(), osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq || 523.25;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.26);
+    } catch(e){}
+  }
+
+  function nextPrompt(){
+    if (!promptBag.length){
+      promptBag = prompts.slice();
+      for (var i = promptBag.length - 1; i > 0; i--){
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = promptBag[i]; promptBag[i] = promptBag[j]; promptBag[j] = t;
+      }
+    }
+    return promptBag.pop();
+  }
+
+  function stopTimer(resetVal){
+    running = false;
+    if (tickId){ clearInterval(tickId); tickId = null; }
+    if (resetVal){ remaining = DURATION; }
+    updateTimerUI();
+    pauseBtn.disabled = true;
+    pauseBtn.textContent = 'Pause';
+  }
+
+  function updateTimerUI(){
+    var sec = Math.max(0, remaining) / 1000;
+    timerText.textContent = sec.toFixed(1) + 's';
+    barFill.style.width = Math.max(0, Math.min(100, (remaining / DURATION) * 100)) + '%';
+  }
+
+  function startTimer(){
+    stopTimer(true);
+    running = true;
+    lastTs = Date.now();
+    pauseBtn.disabled = false;
+    pauseBtn.textContent = 'Pause';
+    renderGrid(null);
+    resultBox.innerHTML =
+      '<div class="res-kicker">Timer Running</div>' +
+      '<div class="res-big">Choose your corner (1 to 4)...</div>' +
+      '<div class="res-prompt">Walk calmly to Corner 1, 2, 3, or 4, or stay seated and hold up 1 to 4 fingers.</div>';
+    tickId = setInterval(function(){
+      if (!running) return;
+      var now = Date.now();
+      remaining -= (now - lastTs);
+      lastTs = now;
+      if (remaining <= 0){
+        remaining = 0;
+        stopTimer(false);
+        softChime(440);
+      }
+      updateTimerUI();
+    }, 80);
+  }
+
+  function callCorner(forcedNum){
+    stopTimer(true);
+    round += 1;
+    var pick;
+    if (forcedNum){
+      pick = corners.filter(function(c){ return c.num === forcedNum; })[0] || corners[0];
+    } else {
+      // Balanced random: avoid drawing the exact same corner 3 times in a row
+      pick = corners[Math.floor(Math.random() * corners.length)];
+      if (history.length >= 2 && history[history.length - 1].num === pick.num && history[history.length - 2].num === pick.num){
+        pick = corners[pick.num % corners.length];
+      }
+    }
+    var pr = nextPrompt();
+    history.push({ round: round, num: pick.num, label: pick.label });
+    roundPill.textContent = 'Round ' + round;
+    renderGrid(pick.num);
+    resultBox.innerHTML =
+      '<div class="res-kicker">Round ' + round + (forcedNum ? ' Teacher Pick' : ' Drawn') + '</div>' +
+      '<div class="res-svg">' + pick.svg + '</div>' +
+      '<div class="res-big">Corner ' + pick.num + ': ' + esc(pick.label) + '</div>' +
+      '<div class="res-prompt">' + esc(pr) + '</div>';
+    historyBar.innerHTML = '<b>Call history:</b> ' + history.map(function(h){
+      return '<span class="h-chip">R' + h.round + ': <b>' + h.num + '</b> ' + esc(h.label) + '</span>';
+    }).join('');
+    softChime(659.25);
+  }
+
+  function drawCorner(){ callCorner(null); }
+
+  timerBtn.addEventListener('click', startTimer);
+  pauseBtn.addEventListener('click', function(){
+    if (!tickId) return;
+    running = !running;
+    if (running){ lastTs = Date.now(); pauseBtn.textContent = 'Pause'; }
+    else { pauseBtn.textContent = 'Resume'; }
+  });
+  drawBtn.addEventListener('click', drawCorner);
+  document.querySelectorAll('.pick-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      callCorner(parseInt(btn.getAttribute('data-pick'), 10));
+    });
+  });
+  quietBtn.addEventListener('click', function(){
+    quiet = !quiet;
+    quietBtn.textContent = quiet ? 'Quiet Mode: ON' : 'Quiet Mode: OFF';
+    quietBtn.classList.toggle('on', quiet);
+    quietBtn.setAttribute('aria-pressed', String(quiet));
+  });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if (resetDlg.showModal) resetDlg.showModal();
+    else { doReset(); }
+  });
+  document.getElementById('cancelReset').addEventListener('click', function(){ resetDlg.close(); });
+  function doReset(){
+    stopTimer(true);
+    round = 0; history = []; promptBag = [];
+    roundPill.textContent = 'Round 0';
+    renderGrid(null);
+    resultBox.innerHTML = '<div class="res-kicker">Ready for Round 1</div><div class="res-big">Choose a Corner</div><div class="res-prompt">Start the 8 second timer so pupils walk calmly or hold up 1 to 4 fingers, then press Draw Corner.</div>';
+    historyBar.innerHTML = '<b>Call history:</b> <span style="color:#64748b">No rounds drawn yet.</span>';
+    if (resetDlg.open) resetDlg.close();
+  }
+  document.getElementById('confirmReset').addEventListener('click', doReset);
+  document.addEventListener('keydown', function(e){
+    if (resetDlg.open || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === 'ArrowRight'){ e.preventDefault(); drawCorner(); }
+  });
+
+  renderGrid(null);
+  updateTimerUI();
+})();
+</script>
+</body></html>

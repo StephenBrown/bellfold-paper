@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Valentine Picture Bingo | Bellfold Paper</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1B1A18;--accent:#bc2543;--hover:#93132d;--soft:#fceff1;--line:#CEC7B8}
+body{margin:0;color:var(--ink);font:16px/1.35 Arial,sans-serif;background:#fff}
+header,footer,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{margin:0 3vw;padding:12px 0}
+header{border-bottom:2px solid var(--ink);flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font:700 clamp(20px,2.1vw,36px)/1.1 Georgia,serif}
+.brand{font:bold 1em Georgia,serif;color:var(--accent)}
+main{display:grid;grid-template-columns:45% 55%;min-height:calc(100svh - 145px);margin:0 3vw}
+.stage,.record{padding:clamp(16px,2vh,40px) 0}
+.stage{display:flex;flex-direction:column;text-align:center;align-items:center;justify-content:center;padding-right:2vw;gap:1.75vh}
+#art{width:min(36vw,37vh);aspect-ratio:1}
+svg{display:block;width:100%;height:100%}
+#name{font:700 clamp(32px,4.1vw,110px)/1.22 Georgia,serif;overflow-wrap:anywhere;max-width:100%}
+button{color:inherit;background:white;cursor:pointer;border:1.5px solid var(--ink);font:700 16px Arial,sans-serif;min-height:44px;padding:10px 18px;border-radius:2px}
+button:hover:enabled{background:var(--soft)}
+button:focus-visible{outline:3px solid #165db4;outline-offset:4px}
+button:disabled{cursor:default;color:#625f71;background:#efedf1;border-color:#efedf1}
+#draw:enabled,#restart{background:var(--accent);border-color:var(--accent);color:white}
+#draw:enabled:hover,#restart:hover{background:var(--hover)}
+#draw{font-size:clamp(20px,1.8vw,40px);padding:14px 26px}
+#tip,footer{color:#555269}
+.record{display:flex;flex-direction:column}
+.head{padding:0 0 12px}
+h2{font-size:clamp(20px,1.5vw,36px)}
+#count{font-variant-numeric:tabular-nums;color:var(--accent)}
+ol{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);list-style:none;padding:0;margin:0;flex:1;border:1px solid var(--line);border-width:1px 0 0 1px}
+li{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;min-height:78px;border:1px solid var(--line);border-width:0 1px 1px 0;font-weight:bold;font-size:clamp(12px,1vw,26px);text-align:center;overflow-wrap:anywhere;padding:3px}
+li:empty{background:#faf9fa}
+li[aria-current]{box-shadow:inset 0 0 0 3px var(--accent)}
+li svg{width:min(6.7vw,12vh);height:min(6.7vw,12vh)}
+footer{border-top:1px solid var(--line);font-size:15px;flex-wrap:wrap}
+dialog{max-width:min(400px,92vw);border:2px solid var(--ink);padding:24px;color:inherit}
+dialog::backdrop{background:#23213b80}
+dialog p{margin:16px 0}
+form{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:850px) or (max-aspect-ratio:1/1){
+main{display:block}
+.stage{padding-right:0}
+#art{width:min(50vw,28vh)}
+li svg{height:11vw;width:11vw}
+ol{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr)}
+}
+@media(max-height:650px) and (min-width:851px){
+#art{width:30vh}li svg{width:9vh;height:9vh}
+}
+</style>
+<link rel="canonical" href="https://stephenbrown.github.io/bellfold-paper/callers/valentine-bingo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bellfold Paper">
+<meta property="og:title" content="Complete 45 Minute Valentine Classroom Party Kit (4 Packs + Minute Timetable) | Classroom Screen Caller">
+<meta property="og:description" content="Free screen caller that runs in your browser on classroom Chromebooks and interactive whiteboards without logins or ads, alongside printed Bellfold Paper packs.">
+<meta property="og:url" content="https://stephenbrown.github.io/bellfold-paper/callers/valentine-bingo.html">
+<meta property="og:image" content="https://stephenbrown.github.io/bellfold-paper/og-bellfold.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Complete 45 Minute Valentine Classroom Party Kit (4 Packs + Minute Timetable) | Classroom Screen Caller">
+<meta name="twitter:description" content="Free screen caller that runs in your browser on classroom Chromebooks and interactive whiteboards without logins or ads, alongside printed Bellfold Paper packs.">
+<meta name="twitter:image" content="https://stephenbrown.github.io/bellfold-paper/og-bellfold.png">
+</head>
+<body>
+<header><h1>Valentine Picture Bingo</h1><span class="brand">Bellfold Paper</span></header>
+<main>
+<section class="stage" aria-label="Current picture">
+<div id="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none" stroke="#23213b" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M28 49C22 44 5 32 5 20C5 6 21 3 28 15C35 3 51 6 51 20C51 32 34 44 28 49Z" fill="#bc2543" stroke="#23213b" stroke-width="2.8"/><path d="M12 21Q12 15 18 15" fill="none" stroke="#fff" stroke-width="2.8"/></svg></div>
+<p id="name" role="status" aria-atomic="true">Ready to play?</p>
+<button id="draw" aria-keyshortcuts="ArrowRight">Draw a picture</button>
+<p id="tip">Or press the right arrow key.</p>
+</section>
+<section class="record" aria-labelledby="history">
+<div class="head"><h2 id="history">Called <span id="count">0 of 24</span></h2>
+<button id="new" disabled>New game</button></div>
+<ol id="grid" aria-label="Pictures in the order called"></ol>
+</section>
+</main>
+<footer><span>Four in a row wins. Count across, down or diagonally. Ties count.</span><span>Closing or reloading clears this game.</span></footer>
+<dialog aria-labelledby="question" aria-describedby="warning">
+<h2 id="question">Start a new game?</h2>
+<p id="warning">This clears all the pictures called so far.</p>
+<form method="dialog"><button autofocus value="keep">Keep playing</button><button id="restart" value="reset">Start over</button></form>
+</dialog>
+<script>
+'use strict';
+const pictures = [{"label": "Heart", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M28 49C22 44 5 32 5 20C5 6 21 3 28 15C35 3 51 6 51 20C51 32 34 44 28 49Z\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M12 21Q12 15 18 15\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.8\"/>\u003c/svg>"}, {"label": "Envelope", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003crect x=\"4\" y=\"11\" width=\"48\" height=\"34\" rx=\"3\" fill=\"#fff\"/>\u003cpath d=\"M6 43L22 28M50 43L34 28M6 13L28 32L50 13\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cg transform=\"translate(28 29) scale(1.35)\">\u003cpath d=\"M0 5C-2 3 -6 1 -6 -2C-6 -5 -2 -6 0 -3C2 -6 6 -5 6 -2C6 1 2 3 0 5Z\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003c/g>\u003c/svg>"}, {"label": "Star", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M28 4L35 20L52 21L39 33L43 50L28 41L13 50L17 33L4 21L21 20Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"22\" cy=\"27\" r=\"1.8\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"34\" cy=\"27\" r=\"1.8\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003cpath d=\"M25 32Q28 36 31 32\" fill=\"none\" stroke=\"#bc2543\" stroke-width=\"2.4\"/>\u003c/svg>"}, {"label": "Cupcake", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M12 30L17 51H39L44 30Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M21 37L22 45M28 37V45M35 37L34 45\" fill=\"none\" stroke=\"#bc2543\" stroke-width=\"2.8\"/>\u003cpath d=\"M11 33C5 32 6 24 13 23Q12 16 21 15Q22 9 28 9Q35 9 36 16Q44 16 43 23C51 23 51 33 44 33Q40 34 38 31Q33 35 28 31Q23 35 18 31Q15 34 11 33Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"28\" cy=\"9\" r=\"5\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M19 23L21 24M29 20L28 22M36 25L37 24\" fill=\"none\" stroke=\"#bc2543\" stroke-width=\"2.2\"/>\u003c/svg>"}, {"label": "Gift", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003crect x=\"10\" y=\"22\" width=\"36\" height=\"28\" rx=\"3\" fill=\"#fff\"/>\u003cpath d=\"M28 18C7 20 10 5 17 5Q25 5 28 18C49 20 46 5 39 5Q31 5 28 18Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"6\" y=\"17\" width=\"44\" height=\"10\" rx=\"2\" fill=\"#bc2543\"/>\u003crect x=\"24\" y=\"17\" width=\"8\" height=\"33\" rx=\"1\" fill=\"#fff\"/>\u003c/svg>"}, {"label": "Key", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M24 33L8 49M10 47L16 53M16 41L21 46\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"5\"/>\u003ccircle cx=\"35\" cy=\"21\" r=\"15\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cg transform=\"translate(35 21) scale(1.5)\">\u003cpath d=\"M0 5C-2 3 -6 1 -6 -2C-6 -5 -2 -6 0 -3C2 -6 6 -5 6 -2C6 1 2 3 0 5Z\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003c/g>\u003c/svg>"}, {"label": "Balloon", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M28 37C39 44 17 47 28 53\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M28 33L23 40H33Z\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M28 36C21 36 13 27 13 19A15 15 0 0 1 43 19C43 27 35 36 28 36Z\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M20 18Q20 12 26 11\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.8\"/>\u003c/svg>"}, {"label": "Rose", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M28 31V52M28 49Q13 49 10 36Q24 35 28 49M28 43Q43 43 46 30Q32 29 28 43\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M13 10Q19 2 28 7Q37 2 43 10V18Q43 31 28 33Q13 31 13 18Z\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M16 12Q24 12 29 19M40 12Q29 13 23 26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.3\"/>\u003c/svg>"}, {"label": "Candy", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M18 28L5 17L7 28L5 39ZM38 28L51 17L49 28L51 39Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"28\" cy=\"28\" r=\"13\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M19 31L30 19M26 37L37 25\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\"/>\u003c/svg>"}, {"label": "Ring", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003ccircle cx=\"28\" cy=\"35\" r=\"16\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"28\" cy=\"35\" r=\"10\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M28 24L13 11L19 4H37L43 11Z\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M18 11H38M23 11L28 6L33 11M24 11L28 19L32 11\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\"/>\u003c/svg>"}, {"label": "Teddy Bear", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003ccircle cx=\"12\" cy=\"14\" r=\"8\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"44\" cy=\"14\" r=\"8\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"12\" cy=\"14\" r=\"4\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"44\" cy=\"14\" r=\"4\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003cpath d=\"M7 32Q7 11 28 11Q49 11 49 32Q49 49 28 49Q7 49 7 32Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"19\" cy=\"26\" r=\"2.3\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"37\" cy=\"26\" r=\"2.3\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003cg transform=\"translate(28 33) scale(1)\">\u003cpath d=\"M0 5C-2 3 -6 1 -6 -2C-6 -5 -2 -6 0 -3C2 -6 6 -5 6 -2C6 1 2 3 0 5Z\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003c/g>\u003cpath d=\"M28 37Q25 43 20 39M28 37Q31 43 36 39\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.3\"/>\u003c/svg>"}, {"label": "Butterfly", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M28 26C18 -3 0 8 7 23L13 30C0 42 17 58 28 35C39 58 56 42 43 30L49 23C56 8 38 -3 28 26Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M28 37V23M28 22Q27 12 22 7M28 22Q29 12 34 7\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"15\" cy=\"20\" r=\"5\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"41\" cy=\"20\" r=\"5\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"18\" cy=\"38\" r=\"3\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"38\" cy=\"38\" r=\"3\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003c/svg>"}, {"label": "Crown", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M11 44L5 15L19 26L28 9L37 26L51 15L45 44Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"10\" y=\"38\" width=\"36\" height=\"8\" rx=\"2\" fill=\"#bc2543\"/>\u003ccircle cx=\"6\" cy=\"14\" r=\"3.8\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"50\" cy=\"14\" r=\"3.8\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"28\" cy=\"9\" r=\"3.8\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003cg transform=\"translate(28 29) scale(0.9)\">\u003cpath d=\"M0 5C-2 3 -6 1 -6 -2C-6 -5 -2 -6 0 -3C2 -6 6 -5 6 -2C6 1 2 3 0 5Z\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003c/g>\u003c/svg>"}, {"label": "Mug", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M39 23Q53 20 51 30Q50 39 39 39M19 13Q23 11 19 6M29 13Q33 11 29 6\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M7 19H40V39Q40 48 31 48H16Q7 48 7 39Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cg transform=\"translate(23.5 33) scale(1.5)\">\u003cpath d=\"M0 5C-2 3 -6 1 -6 -2C-6 -5 -2 -6 0 -3C2 -6 6 -5 6 -2C6 1 2 3 0 5Z\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003c/g>\u003c/svg>"}, {"label": "Rainbow", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M5 38A23 23 0 0 1 51 38H35A7 7 0 0 0 21 38Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M10 36A18 18 0 0 1 46 36\" fill=\"none\" stroke=\"#bc2543\" stroke-width=\"4\"/>\u003cpath d=\"M15 37A13 13 0 0 1 41 37\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2\"/>\u003crect x=\"3\" y=\"36\" width=\"20\" height=\"9\" rx=\"4.5\" fill=\"#fff\"/>\u003crect x=\"33\" y=\"36\" width=\"20\" height=\"9\" rx=\"4.5\" fill=\"#fff\"/>\u003c/svg>"}, {"label": "Bow", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M22 25L10 47L21 44L25 51L28 30L31 51L35 44L46 47L34 25Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M27 21Q4 -2 5 20V27Q5 43 28 28Q51 43 51 27V20Q52 -2 29 21Z\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M17 23L24 25M39 23L32 25\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.8\"/>\u003crect x=\"22\" y=\"17\" width=\"12\" height=\"15\" rx=\"4\" fill=\"#fff\"/>\u003c/svg>"}, {"label": "Chocolate Bar", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M13 25V5H43V25Z\" fill=\"#23213b\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"16\" y=\"8\" width=\"10\" height=\"11\" rx=\"1\" fill=\"#fff\"/>\u003crect x=\"30\" y=\"8\" width=\"10\" height=\"11\" rx=\"1\" fill=\"#fff\"/>\u003cpath d=\"M11 20L17 24L23 20L28 24L33 20L39 24L45 20V50H11Z\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cg transform=\"translate(28 37) scale(1.4)\">\u003cpath d=\"M0 5C-2 3 -6 1 -6 -2C-6 -5 -2 -6 0 -3C2 -6 6 -5 6 -2C6 1 2 3 0 5Z\" fill=\"#fff\" stroke=\"none\" stroke-width=\"0\"/>\u003c/g>\u003c/svg>"}, {"label": "Music Notes", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M16 39V13L46 5V31\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"4\"/>\u003cpath d=\"M16 13L46 5V14L16 22Z\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"10.5\" cy=\"41\" r=\"7\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"40\" cy=\"33\" r=\"7\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003c/svg>"}, {"label": "Cherry Pair", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M14 35Q14 17 31 8Q28 23 41 32M31 8Q49 5 50 19Q35 21 31 8Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"15\" cy=\"39\" r=\"11\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"41\" cy=\"35\" r=\"11\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M10 38L13 35M36 34L39 31\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.3\"/>\u003c/svg>"}, {"label": "Ice Cream", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M14 25L28 52L42 25Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M20 36L31 29M25 45L36 38M35 39L23 31\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2\"/>\u003cpath d=\"M12 23A16 16 0 0 1 44 23Q52 32 40 33Q37 33 35 30Q28 36 21 30Q19 33 16 33Q4 32 12 23Z\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M19 20Q20 15 25 14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.8\"/>\u003c/svg>"}, {"label": "Pencil", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M6 50L10 33L37 6Q41 2 45 6L50 11Q54 15 50 19L23 46Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M10 33L23 46L45 24L32 11Z\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M21 35L37 19\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.3\"/>\u003cpath d=\"M6 50L8 42L14 48Z\" fill=\"#23213b\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003c/svg>"}, {"label": "Cat", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M8 30L7 7L20 16Q28 14 36 16L49 7L48 30Q53 47 28 49Q3 47 8 30Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"19\" cy=\"28\" r=\"2.2\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"37\" cy=\"28\" r=\"2.2\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003cg transform=\"translate(28 34) scale(0.86)\">\u003cpath d=\"M0 5C-2 3 -6 1 -6 -2C-6 -5 -2 -6 0 -3C2 -6 6 -5 6 -2C6 1 2 3 0 5Z\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003c/g>\u003cpath d=\"M4 35L15 36M4 42L15 40M52 35L41 36M52 42L41 40\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.2\"/>\u003c/svg>"}, {"label": "House", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003crect x=\"11\" y=\"22\" width=\"34\" height=\"27\" rx=\"1\" fill=\"#fff\"/>\u003cpath d=\"M4 24L28 5L52 24L48 29L28 13L8 29Z\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"22\" y=\"33\" width=\"12\" height=\"16\" rx=\"1\" fill=\"#fff\"/>\u003cg transform=\"translate(28 25) scale(0.89)\">\u003cpath d=\"M0 5C-2 3 -6 1 -6 -2C-6 -5 -2 -6 0 -3C2 -6 6 -5 6 -2C6 1 2 3 0 5Z\" fill=\"#bc2543\" stroke=\"none\" stroke-width=\"0\"/>\u003c/g>\u003c/svg>"}, {"label": "Arrow", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M14 42L44 12\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"4\"/>\u003cpath d=\"M48 8L28 13L42 27Z\" fill=\"#bc2543\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M16 40L16 28L6 38V50H18L28 40Z\" fill=\"#fff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M8 48L19 37\" fill=\"none\" stroke=\"#bc2543\" stroke-width=\"3\"/>\u003c/svg>"}];
+const get = id => document.getElementById(id);
+const dialog = document.querySelector('dialog');
+const grid = get('grid'), draw = get('draw'), fresh = get('new');
+const firstArt = get('art').innerHTML;
+let deck;
+function reset(){
+  deck = [...pictures];
+  grid.replaceChildren();
+  for(const _ of deck){
+    const space = document.createElement('li');
+    space.setAttribute('aria-hidden','true');
+    grid.append(space);
+  }
+  get('name').textContent = 'Ready to play?';
+  get('art').innerHTML = firstArt;
+  get('count').textContent = '0 of 24';
+  get('tip').textContent = 'Or press the right arrow key.';
+  draw.textContent = 'Draw a picture';
+  fresh.disabled = true;
+  draw.disabled = false;
+}
+function next(){
+  if(!deck.length || dialog.open) return;
+  const n = pictures.length - deck.length;
+  const [picture] = deck.splice(Math.floor(Math.random()*deck.length),1);
+  const slot = grid.children[n];
+  if(n) grid.children[n-1].removeAttribute('aria-current');
+  slot.removeAttribute('aria-hidden');
+  slot.setAttribute('aria-current','true');
+  slot.innerHTML = picture.svg;
+  slot.firstElementChild.setAttribute('aria-hidden','true');
+  slot.append(document.createTextNode(picture.label));
+  get('art').innerHTML = picture.svg;
+  get('name').textContent = picture.label;
+  get('count').textContent = (n+1) + ' of 24';
+  fresh.disabled = false;
+  draw.textContent = deck.length ? 'Draw next' : 'All pictures called';
+  if(!deck.length){
+    draw.disabled = true;
+    get('tip').textContent = 'Check the boards before starting again.';
+    fresh.focus({preventScroll:true});
+  }
+}
+draw.onclick = next;
+fresh.onclick = () => {dialog.returnValue=''; dialog.showModal();};
+dialog.onclose = () => {
+  if(dialog.returnValue === 'reset') reset();
+  if(!draw.disabled) draw.focus({preventScroll:true});
+};
+document.addEventListener('keydown',e=>{
+  if(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || dialog.open) return;
+  if(e.key==='ArrowRight'){
+    e.preventDefault();
+    if(!e.repeat) next();
+  }
+  if(e.repeat && (e.key===' ' || e.key==='Enter')) e.preventDefault();
+});
+reset();
+</script>
+</body>
+</html>

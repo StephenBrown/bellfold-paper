@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Indoor Recess &amp; Wet Play Picture Bingo | Bellfold Paper</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1B1A18;--accent:#1d5c88;--hover:#144263;--soft:#eef5fa;--line:#CEC7B8}
+body{margin:0;color:var(--ink);font:16px/1.35 Arial,sans-serif;background:#fff}
+header,footer,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{margin:0 3vw;padding:12px 0}
+header{border-bottom:2px solid var(--ink);flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font:700 clamp(20px,2.1vw,36px)/1.1 Georgia,serif}
+.brand{font:bold 1em Georgia,serif;color:var(--accent)}
+main{display:grid;grid-template-columns:45% 55%;min-height:calc(100svh - 145px);margin:0 3vw}
+.stage,.record{padding:clamp(16px,2vh,40px) 0}
+.stage{display:flex;flex-direction:column;text-align:center;align-items:center;justify-content:center;padding-right:2vw;gap:1.75vh}
+#art{width:min(36vw,37vh);aspect-ratio:1}
+svg{display:block;width:100%;height:100%}
+#name{font:700 clamp(32px,4.1vw,110px)/1.22 Georgia,serif;overflow-wrap:anywhere;max-width:100%}
+button{color:inherit;background:white;cursor:pointer;border:1.5px solid var(--ink);font:700 16px Arial,sans-serif;min-height:44px;padding:10px 18px;border-radius:2px}
+button:hover:enabled{background:var(--soft)}
+button:focus-visible{outline:3px solid #165db4;outline-offset:4px}
+button:disabled{cursor:default;color:#625f71;background:#efedf1;border-color:#efedf1}
+#draw:enabled,#restart{background:var(--accent);border-color:var(--accent);color:white}
+#draw:enabled:hover,#restart:hover{background:var(--hover)}
+#draw{font-size:clamp(20px,1.8vw,40px);padding:14px 26px}
+#tip,footer{color:#555269}
+.record{display:flex;flex-direction:column}
+.head{padding:0 0 12px}
+h2{font-size:clamp(20px,1.5vw,36px)}
+#count{font-variant-numeric:tabular-nums;color:var(--accent)}
+ol{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);list-style:none;padding:0;margin:0;flex:1;border:1px solid var(--line);border-width:1px 0 0 1px}
+li{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;min-height:78px;border:1px solid var(--line);border-width:0 1px 1px 0;font-weight:bold;font-size:clamp(12px,1vw,26px);text-align:center;overflow-wrap:anywhere;padding:3px}
+li:empty{background:#faf9fa}
+li[aria-current]{box-shadow:inset 0 0 0 3px var(--accent)}
+li svg{width:min(6.7vw,12vh);height:min(6.7vw,12vh)}
+footer{border-top:1px solid var(--line);font-size:15px;flex-wrap:wrap}
+dialog{max-width:min(400px,92vw);border:2px solid var(--ink);padding:24px;color:inherit}
+dialog::backdrop{background:#23213b80}
+dialog p{margin:16px 0}
+form{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:850px) or (max-aspect-ratio:1/1){
+main{display:block}
+.stage{padding-right:0}
+#art{width:min(50vw,28vh)}
+li svg{height:11vw;width:11vw}
+ol{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr)}
+}
+@media(max-height:650px) and (min-width:851px){
+#art{width:30vh}li svg{width:9vh;height:9vh}
+}
+</style>
+<link rel="canonical" href="https://stephenbrown.github.io/bellfold-paper/callers/winter-wet-play-bingo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bellfold Paper">
+<meta property="og:title" content="The Bellfold Primary Classroom Mega Box (All 12 Packs: 180 Boards &amp; 7 Screen Callers) | Classroom Screen Caller">
+<meta property="og:description" content="Free screen caller that runs in your browser on classroom Chromebooks and interactive whiteboards without logins or ads, alongside printed Bellfold Paper packs.">
+<meta property="og:url" content="https://stephenbrown.github.io/bellfold-paper/callers/winter-wet-play-bingo.html">
+<meta property="og:image" content="https://stephenbrown.github.io/bellfold-paper/og-bellfold.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Bellfold Primary Classroom Mega Box (All 12 Packs: 180 Boards &amp; 7 Screen Callers) | Classroom Screen Caller">
+<meta name="twitter:description" content="Free screen caller that runs in your browser on classroom Chromebooks and interactive whiteboards without logins or ads, alongside printed Bellfold Paper packs.">
+<meta name="twitter:image" content="https://stephenbrown.github.io/bellfold-paper/og-bellfold.png">
+</head>
+<body>
+<header><h1>Indoor Recess &amp; Wet Play Picture Bingo</h1><span class="brand">Bellfold Paper</span></header>
+<main>
+<section class="stage" aria-label="Current picture">
+<div id="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none" stroke="#23213b" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M28 5V51M5 28H51M12 12L44 44M44 12L12 44" fill="none" stroke="#1d5c88" stroke-width="3.0"/><path d="M23 10L28 15L33 10M23 46L28 41L33 46M10 23L15 28L10 33M46 23L41 28L46 33" fill="none" stroke="#23213b" stroke-width="2.4"/><circle cx="28" cy="28" r="5" fill="#ffffff" stroke="#23213b" stroke-width="2.6"/></svg></div>
+<p id="name" role="status" aria-atomic="true">Ready to play?</p>
+<button id="draw" aria-keyshortcuts="ArrowRight">Draw a picture</button>
+<p id="tip">Or press the right arrow key.</p>
+</section>
+<section class="record" aria-labelledby="history">
+<div class="head"><h2 id="history">Called <span id="count">0 of 24</span></h2>
+<button id="new" disabled>New game</button></div>
+<ol id="grid" aria-label="Pictures in the order called"></ol>
+</section>
+</main>
+<footer><span>Four in a row wins. Count across, down or diagonally. Ties count.</span><span>Closing or reloading clears this game.</span></footer>
+<dialog aria-labelledby="question" aria-describedby="warning">
+<h2 id="question">Start a new game?</h2>
+<p id="warning">This clears all the pictures called so far.</p>
+<form method="dialog"><button autofocus value="keep">Keep playing</button><button id="restart" value="reset">Start over</button></form>
+</dialog>
+<script>
+'use strict';
+const pictures = [{"label": "Snowflake", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M28 5V51M5 28H51M12 12L44 44M44 12L12 44\" fill=\"none\" stroke=\"#1d5c88\" stroke-width=\"3.0\"/>\u003cpath d=\"M23 10L28 15L33 10M23 46L28 41L33 46M10 23L15 28L10 33M46 23L41 28L46 33\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.4\"/>\u003ccircle cx=\"28\" cy=\"28\" r=\"5\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.6\"/>\u003c/svg>"}, {"label": "Snowman", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003ccircle cx=\"28\" cy=\"39\" r=\"13\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"28\" cy=\"21\" r=\"9\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"18\" y=\"9\" width=\"20\" height=\"4\" rx=\"1.5\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"21\" y=\"4\" width=\"14\" height=\"7\" rx=\"1.5\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M19 28H37L34 32H22Z\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M33 30L37 39\" fill=\"none\" stroke=\"#1d5c88\" stroke-width=\"3.2\"/>\u003ccircle cx=\"25\" cy=\"19\" r=\"1.6\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"31\" cy=\"19\" r=\"1.6\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003cpath d=\"M28 22L34 23\" fill=\"none\" stroke=\"#1d5c88\" stroke-width=\"2.4\"/>\u003ccircle cx=\"28\" cy=\"37\" r=\"1.8\" fill=\"#1d5c88\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"28\" cy=\"43\" r=\"1.8\" fill=\"#1d5c88\" stroke=\"none\" stroke-width=\"0\"/>\u003cpath d=\"M16 36L7 30M40 36L49 30\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.5\"/>\u003c/svg>"}, {"label": "Mittens", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M14 42V22A11 11 0 0 1 36 22V42Z\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M36 29L43 24A4 4 0 0 1 47 30L36 39\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"12\" y=\"40\" width=\"26\" height=\"9\" rx=\"3\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M18 44H32M25 18V27M21 22H29\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.3\"/>\u003cpath d=\"M17 44H33\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.0\"/>\u003c/svg>"}, {"label": "Wooden Sled", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M7 42H44Q51 42 51 35Q51 31 47 31\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"3.2\"/>\u003crect x=\"10\" y=\"24\" width=\"34\" height=\"7\" rx=\"2.5\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M16 31V42M36 31V42\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"3.2\"/>\u003cpath d=\"M15 27.5H39\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.0\"/>\u003cpath d=\"M10 27L6 20\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.4\"/>\u003c/svg>"}, {"label": "Igloo", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M6 46A22 22 0 0 1 50 46Z\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M9 36H47M14 27H42M28 24V27M20 27V36M36 27V36M14 36V46M42 36V46\" fill=\"none\" stroke=\"#1d5c88\" stroke-width=\"2.2\"/>\u003cpath d=\"M21 46V37A7 7 0 0 1 35 37V46Z\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M4 46H52\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"3.0\"/>\u003c/svg>"}, {"label": "Ice Skate", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M16 9H31V27L44 31Q48 32 48 37V40H14V9Z\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M8 48H46Q51 48 51 43\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"3.0\"/>\u003cpath d=\"M18 40V48M39 40V48\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M27 15H32M27 20H32M27 25H33\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.2\"/>\u003crect x=\"14\" y=\"9\" width=\"17\" height=\"5\" rx=\"1.5\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003c/svg>"}, {"label": "Pine Tree", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003crect x=\"24\" y=\"42\" width=\"8\" height=\"9\" rx=\"1.5\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpolygon points=\"28,5 15,21 41,21\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpolygon points=\"28,15 11,32 45,32\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpolygon points=\"28,25 7,43 49,43\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M22 18L28 14L34 18M19 29L28 24L37 29\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.0\"/>\u003c/svg>"}, {"label": "Hot Cocoa", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M38 24Q51 22 50 32Q49 41 38 40\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"3.0\"/>\u003cpath d=\"M8 20H39V40Q39 49 29 49H18Q8 49 8 40Z\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M17 14Q20 10 17 6M25 14Q28 10 25 6M33 14Q36 10 33 6\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.4\"/>\u003crect x=\"12\" y=\"23\" width=\"8\" height=\"5\" rx=\"2\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"22\" y=\"23\" width=\"8\" height=\"5\" rx=\"2\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M13 35H34M13 41H34\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.2\"/>\u003c/svg>"}, {"label": "Wool Scarf", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M10 14Q28 8 46 14V26Q28 20 10 26Z\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"32\" y=\"21\" width=\"12\" height=\"25\" rx=\"2\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"14\" y=\"21\" width=\"11\" height=\"18\" rx=\"2\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M14 28H25M32 30H44M32 38H44\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.2\"/>\u003cpath d=\"M34 46V51M38 46V51M42 46V51M16 39V44M20 39V44M23 39V44\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.2\"/>\u003c/svg>"}, {"label": "Penguin", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cellipse cx=\"28\" cy=\"32\" rx=\"16\" ry=\"19\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cellipse cx=\"28\" cy=\"35\" rx=\"10\" ry=\"14\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.2\"/>\u003ccircle cx=\"28\" cy=\"16\" r=\"10\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"24\" cy=\"15\" r=\"2.6\" fill=\"#ffffff\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"32\" cy=\"15\" r=\"2.6\" fill=\"#ffffff\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"24\" cy=\"15\" r=\"1.3\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"32\" cy=\"15\" r=\"1.3\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003cpolygon points=\"25,19 31,19 28,24\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M13 27L6 37L12 39M43 27L50 37L44 39\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M18 51H25M31 51H38\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"3.2\"/>\u003c/svg>"}, {"label": "Polar Bear", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003ccircle cx=\"14\" cy=\"15\" r=\"6\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"42\" cy=\"15\" r=\"6\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"14\" cy=\"15\" r=\"2.8\" fill=\"#1d5c88\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"42\" cy=\"15\" r=\"2.8\" fill=\"#1d5c88\" stroke=\"none\" stroke-width=\"0\"/>\u003cpath d=\"M9 32Q9 13 28 13Q47 13 47 32Q47 48 28 48Q9 48 9 32Z\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cellipse cx=\"28\" cy=\"36\" rx=\"9\" ry=\"7\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.2\"/>\u003cellipse cx=\"28\" cy=\"33\" rx=\"4\" ry=\"2.6\" fill=\"#ffffff\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"20\" cy=\"26\" r=\"2.2\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"36\" cy=\"26\" r=\"2.2\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003cpath d=\"M28 36V40M24 40Q28 43 32 40\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.0\"/>\u003c/svg>"}, {"label": "Bobble Hat", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003ccircle cx=\"28\" cy=\"10\" r=\"6\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M10 38A18 20 0 0 1 46 38Z\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M18 21L21 38M28 18V38M38 21L35 38\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.2\"/>\u003crect x=\"7\" y=\"37\" width=\"42\" height=\"11\" rx=\"4\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M14 37V48M21 37V48M28 37V48M35 37V48M42 37V48\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.0\"/>\u003c/svg>"}, {"label": "Warm Fireplace", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003crect x=\"6\" y=\"13\" width=\"44\" height=\"37\" rx=\"2\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"3\" y=\"8\" width=\"50\" height=\"7\" rx=\"2\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M15 50V31A13 13 0 0 1 41 31V50Z\" fill=\"#23213b\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M28 28C22 35 20 43 28 47C36 43 34 35 28 28Z\" fill=\"#1d5c88\" stroke=\"#ffffff\" stroke-width=\"2.0\"/>\u003cpath d=\"M28 36C25 40 25 44 28 46C31 44 31 40 28 36Z\" fill=\"#ffffff\" stroke=\"none\" stroke-width=\"0\"/>\u003cpath d=\"M16 19H23M33 19H40\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.0\"/>\u003c/svg>"}, {"label": "Rain Boots", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M9 11H24V38H29Q32 38 32 43V46H9Z\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M30 14H44V39H49Q52 39 52 44V47H30Z\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"9\" y=\"11\" width=\"15\" height=\"5\" rx=\"1\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"30\" y=\"14\" width=\"14\" height=\"5\" rx=\"1\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M9 46H32M30 47H52\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"3.2\"/>\u003c/svg>"}, {"label": "Icicle", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003crect x=\"4\" y=\"7\" width=\"48\" height=\"7\" rx=\"3\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpolygon points=\"8,14 17,14 12.5,38\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpolygon points=\"19,14 31,14 25,51\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpolygon points=\"32,14 41,14 36.5,34\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpolygon points=\"42,14 50,14 46,43\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M24 19L25 38\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.0\"/>\u003c/svg>"}, {"label": "Lantern", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M21 11A7 7 0 0 1 35 11\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpolygon points=\"14,17 42,17 36,11 20,11\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"16\" y=\"17\" width=\"24\" height=\"26\" rx=\"2\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M28 22C23 28 23 36 28 38C33 36 33 28 28 22Z\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M21 17V43M35 17V43\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.0\"/>\u003crect x=\"12\" y=\"43\" width=\"32\" height=\"7\" rx=\"2\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003c/svg>"}, {"label": "Log Cabin", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpolygon points=\"5,26 28,8 51,26\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"37\" y=\"9\" width=\"7\" height=\"12\" rx=\"1\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"10\" y=\"26\" width=\"36\" height=\"24\" rx=\"1\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M10 32H46M10 38H46M10 44H46\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"1.8\"/>\u003crect x=\"23\" y=\"35\" width=\"10\" height=\"15\" rx=\"1\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"13\" y=\"30\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003crect x=\"36\" y=\"30\" width=\"7\" height=\"7\" rx=\"1\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003c/svg>"}, {"label": "Earmuffs", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M12 31V26A16 16 0 0 1 44 26V31\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"4.2\"/>\u003cpath d=\"M14 28A14 14 0 0 1 42 28\" fill=\"none\" stroke=\"#1d5c88\" stroke-width=\"2.4\"/>\u003cellipse cx=\"11\" cy=\"37\" rx=\"7\" ry=\"11\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cellipse cx=\"45\" cy=\"37\" rx=\"7\" ry=\"11\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cellipse cx=\"13\" cy=\"37\" rx=\"3\" ry=\"7\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.0\"/>\u003cellipse cx=\"43\" cy=\"37\" rx=\"3\" ry=\"7\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.0\"/>\u003c/svg>"}, {"label": "Snow Shovel", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M21 6H35V13H21Z\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cline x1=\"28\" y1=\"13\" x2=\"28\" y2=\"30\" stroke=\"#23213b\" stroke-width=\"3.6\"/>\u003cpath d=\"M13 30H43V46Q43 50 38 50H18Q13 50 13 46Z\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M20 34V45M28 34V45M36 34V45\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.2\"/>\u003c/svg>"}, {"label": "Umbrella", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M6 29A22 21 0 0 1 50 29Q44 24 39 29Q33 24 28 29Q23 24 17 29Q12 24 6 29Z\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M28 5V8M28 28V46A5 5 0 0 1 18 46\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"3.0\"/>\u003cpath d=\"M28 8Q20 18 17 28M28 8Q36 18 39 28\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.2\"/>\u003c/svg>"}, {"label": "Teapot", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M14 28Q5 24 7 18Q10 15 16 21\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M42 23Q52 21 51 31Q50 40 41 39\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"3.0\"/>\u003cellipse cx=\"28\" cy=\"33\" rx=\"15\" ry=\"13\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cellipse cx=\"28\" cy=\"20\" rx=\"10\" ry=\"4\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"28\" cy=\"13\" r=\"3.5\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M16 46H40\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"3.0\"/>\u003cpath d=\"M20 33H36\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.4\"/>\u003c/svg>"}, {"label": "Acorn", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M28 6V13\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"3.4\"/>\u003cpath d=\"M12 24Q12 12 28 12Q44 12 44 24Z\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M17 15L22 23M25 13L31 23M34 14L39 23M38 15L32 23M29 13L23 23\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.7\"/>\u003cpath d=\"M15 24H41V31Q41 46 28 50Q15 46 15 31Z\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M21 31Q21 39 26 43\" fill=\"none\" stroke=\"#1d5c88\" stroke-width=\"2.4\"/>\u003c/svg>"}, {"label": "Winter Fox", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpolygon points=\"9,25 11,8 23,17\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpolygon points=\"47,25 45,8 33,17\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpolygon points=\"8,25 28,15 48,25 28,48\" fill=\"#1d5c88\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpolygon points=\"8,25 20,33 28,48\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpolygon points=\"48,25 36,33 28,48\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003ccircle cx=\"20\" cy=\"27\" r=\"2.2\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"36\" cy=\"27\" r=\"2.2\" fill=\"#23213b\" stroke=\"none\" stroke-width=\"0\"/>\u003ccircle cx=\"28\" cy=\"44\" r=\"3.5\" fill=\"#23213b\" stroke=\"#23213b\" stroke-width=\"1.5\"/>\u003c/svg>"}, {"label": "Rain Cloud", "svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 56 56\" fill=\"none\" stroke=\"#23213b\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M15 33H42A9 9 0 0 0 43 16A13 13 0 0 0 18 13A9 9 0 0 0 15 33Z\" fill=\"#ffffff\" stroke=\"#23213b\" stroke-width=\"2.8\"/>\u003cpath d=\"M16 39L13 48M25 39L22 48M34 39L31 48M43 39L40 48\" fill=\"none\" stroke=\"#1d5c88\" stroke-width=\"3.4\"/>\u003cpath d=\"M21 22Q28 18 35 22\" fill=\"none\" stroke=\"#1d5c88\" stroke-width=\"2.0\"/>\u003c/svg>"}];
+const get = id => document.getElementById(id);
+const dialog = document.querySelector('dialog');
+const grid = get('grid'), draw = get('draw'), fresh = get('new');
+const firstArt = get('art').innerHTML;
+let deck;
+function reset(){
+  deck = [...pictures];
+  grid.replaceChildren();
+  for(const _ of deck){
+    const space = document.createElement('li');
+    space.setAttribute('aria-hidden','true');
+    grid.append(space);
+  }
+  get('name').textContent = 'Ready to play?';
+  get('art').innerHTML = firstArt;
+  get('count').textContent = '0 of 24';
+  get('tip').textContent = 'Or press the right arrow key.';
+  draw.textContent = 'Draw a picture';
+  fresh.disabled = true;
+  draw.disabled = false;
+}
+function next(){
+  if(!deck.length || dialog.open) return;
+  const n = pictures.length - deck.length;
+  const [picture] = deck.splice(Math.floor(Math.random()*deck.length),1);
+  const slot = grid.children[n];
+  if(n) grid.children[n-1].removeAttribute('aria-current');
+  slot.removeAttribute('aria-hidden');
+  slot.setAttribute('aria-current','true');
+  slot.innerHTML = picture.svg;
+  slot.firstElementChild.setAttribute('aria-hidden','true');
+  slot.append(document.createTextNode(picture.label));
+  get('art').innerHTML = picture.svg;
+  get('name').textContent = picture.label;
+  get('count').textContent = (n+1) + ' of 24';
+  fresh.disabled = false;
+  draw.textContent = deck.length ? 'Draw next' : 'All pictures called';
+  if(!deck.length){
+    draw.disabled = true;
+    get('tip').textContent = 'Check the boards before starting again.';
+    fresh.focus({preventScroll:true});
+  }
+}
+draw.onclick = next;
+fresh.onclick = () => {dialog.returnValue=''; dialog.showModal();};
+dialog.onclose = () => {
+  if(dialog.returnValue === 'reset') reset();
+  if(!draw.disabled) draw.focus({preventScroll:true});
+};
+document.addEventListener('keydown',e=>{
+  if(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || dialog.open) return;
+  if(e.key==='ArrowRight'){
+    e.preventDefault();
+    if(!e.repeat) next();
+  }
+  if(e.repeat && (e.key===' ' || e.key==='Enter')) e.preventDefault();
+});
+reset();
+</script>
+</body>
+</html>
